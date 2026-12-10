@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
@@ -575,9 +575,508 @@
     .filmstrip { grid-template-columns: repeat(2, 1fr); }
     .kb-trace { grid-template-columns: 1fr; }
   }
+
+
+  /* ==========================================================================
+     UNIFIED FORENSIC 1:1 ONLINEN.COM (LINEN) CHROME & SPINE (860px)
+     ========================================================================== */
+  .topbar { display: none !important; }
+  .container {
+    width: min(860px, calc(100% - 48px)) !important;
+    margin: 0 auto !important;
+  }
+
+  .linen-utils {
+    position: fixed;
+    top: 24px;
+    right: 30px;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  html.in-modal .linen-utils { display: none !important; }
+  .lu-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid #EBEBEF;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 12px;
+    color: #737378;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .lu-btn:hover { border-color: #000000; color: #000000; }
+  html[data-theme="dark"] .lu-btn {
+    border-color: #252A36;
+    background: rgba(13, 17, 23, 0.88);
+    color: #A2A7B2;
+  }
+  html[data-theme="dark"] .lu-btn:hover { border-color: #FFFFFF; color: #FFFFFF; }
+  .lu-ico { width: 30px; padding: 0; justify-content: center; }
+  .lu-ico svg { width: 13.5px; height: 13.5px; stroke: currentColor; fill: none; stroke-width: 1.75; }
+
+  .linen-curve-svg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 40;
+  }
+  .linen-curve-path {
+    fill: none;
+    stroke: #DFDFE5;
+    stroke-width: 1;
+  }
+  html[data-theme="dark"] .linen-curve-path { stroke: #2F3542; }
+
+  .linen-rail {
+    position: fixed;
+    left: clamp(24px, 5.2vw, 84px);
+    top: 34%;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 124px;
+  }
+  .linen-mark {
+    display: inline-flex;
+    align-items: center;
+    color: #000000;
+    transition: opacity 0.15s ease;
+  }
+  html[data-theme="dark"] .linen-mark { color: #F5F5F7; }
+  .linen-mark:hover { opacity: 0.6; }
+  .linen-mark svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.1; }
+  .linen-rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .linen-rail-link {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #82828A;
+    text-decoration: none;
+    width: fit-content;
+    padding-right: 10px;
+    transition: color 0.16s ease;
+  }
+  .linen-rail-link:hover { color: #000000; }
+  .linen-rail-link.active { color: #000000; font-weight: 500; }
+  html[data-theme="dark"] .linen-rail-link:hover,
+  html[data-theme="dark"] .linen-rail-link.active { color: #FFFFFF; }
+
+  .linen-brand-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+  .linen-brand-icon {
+    color: #DC4A25;
+    display: inline-flex;
+  }
+  html[data-theme="dark"] .linen-brand-icon { color: #F06441; }
+  .linen-brand-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.1; }
+  .linen-brand-text {
+    font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: #82828A;
+  }
+
+  @media (max-width: 1340px) and (min-width: 961px) {
+    .linen-rail { left: 20px; width: 112px; }
+    .container {
+      width: auto !important;
+      max-width: 860px;
+      margin-left: 184px !important;
+      margin-right: 36px !important;
+    }
+  }
+  @media (max-width: 960px) {
+    .linen-rail, .linen-curve-svg { display: none !important; }
+  }
+  @media (max-width: 720px) {
+    .container { width: calc(100% - 28px) !important; margin: 0 auto !important; }
+    .linen-utils { top: 12px; right: 12px; }
+  }
+
+
+  html[data-theme="light"] {
+    --void: #FFFFFF;
+    --abyss: #FAFAFB;
+    --obsidian: #FFFFFF;
+    --slate: #EBEBEF;
+    --slate-edge: #EBEBEF;
+    --fog: #DCDCE2;
+    --pearl: #3F3F46;
+    --moss: #82828A;
+    --snow: #000000;
+    --green: #000000;
+    --phosphor: #DC4A25;
+    --canopy: rgba(220, 74, 37, 0.08);
+    --violet: #DC4A25;
+    --sky: #DC4A25;
+    --coral: #B91C1C;
+    --amber: #92400E;
+    --glass: #FAFAFB;
+    --glass-border: #EBEBEF;
+    background: #FFFFFF;
+  }
+  html[data-theme="light"] body {
+    background: #FFFFFF !important;
+    color: #3F3F46 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif !important;
+  }
+  html[data-theme="light"] .hero-halo { display: none !important; }
+
+  /* Hero Whisper-Light Typography */
+  html[data-theme="light"] .hero {
+    background: #FFFFFF !important;
+    padding: 118px 0 96px !important;
+    border-bottom: none !important;
+  }
+  html.in-modal[data-theme="light"] .hero { padding-top: 44px !important; }
+  .hero .kicker { display: none !important; }
+  html[data-theme="light"] .hero-top {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+  html[data-theme="light"] .hero h1 {
+    font-size: clamp(30px, 2.85vw, 38px) !important;
+    font-weight: 300 !important;
+    line-height: 1.24 !important;
+    letter-spacing: -0.025em !important;
+    color: #000000 !important;
+    margin-bottom: 18px !important;
+  }
+  html[data-theme="light"] .hero h1 .hl,
+  html[data-theme="light"] .hero h1 span {
+    color: #DC4A25 !important;
+    font-weight: 300 !important;
+  }
+  html[data-theme="light"] .hero-lead,
+  html[data-theme="light"] .hero-sub,
+  html[data-theme="light"] .hero-top p {
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.72 !important;
+    color: #26262A !important;
+    max-width: 760px !important;
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+
+  /* Ticket-Notched Hero KPI / Metric Strip */
+  html[data-theme="light"] .hero-kpis,
+  html[data-theme="light"] .kpi-strip,
+  html[data-theme="light"] .meta-strip {
+    margin-top: 40px !important;
+    border-top: 1px solid #EBEBEF !important;
+    border-bottom: 1px solid #EBEBEF !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    gap: 0 !important;
+  }
+  html[data-theme="light"] .hero-kpis > *,
+  html[data-theme="light"] .kpi-strip > *,
+  html[data-theme="light"] .meta-strip > * {
+    background: transparent !important;
+    border: none !important;
+    border-right: 1px solid #EFEFF2 !important;
+    border-radius: 0 !important;
+    padding: 20px 16px 20px 0 !important;
+  }
+  html[data-theme="light"] .hero-kpis > *:last-child,
+  html[data-theme="light"] .kpi-strip > *:last-child,
+  html[data-theme="light"] .meta-strip > *:last-child { border-right: none !important; }
+  html[data-theme="light"] .kpi-val,
+  html[data-theme="light"] .hero-kpis strong {
+    color: #000000 !important;
+    font-weight: 450 !important;
+  }
+  html[data-theme="light"] .kpi-val.pos,
+  html[data-theme="light"] .kpi-val.green { color: #DC4A25 !important; }
+  html[data-theme="light"] .pr-num {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+    white-space: nowrap !important;
+  }
+  html[data-theme="light"] .pr-num .g { color: #DC4A25 !important; }
+
+  /* Hero Showcase Visuals inside Atmospheric Fine-Grain Linen Gradient Frame */
+  html[data-theme="light"] .hero-compare,
+  html[data-theme="light"] .hero-kv {
+    margin-top: 44px !important;
+    padding: 22px 22px 18px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+      linear-gradient(168deg, #7DA0D4 0%, #BCC9DE 36%, #E5C2AA 74%, #D96B3D 100%) !important;
+    background-blend-mode: overlay, normal;
+    overflow: hidden !important;
+  }
+  html[data-theme="light"] .hero-compare > *,
+  html[data-theme="light"] .hero-kv > * {
+    background: #FFFFFF !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255,255,255,0.65) !important;
+  }
+  html[data-theme="light"] .hero-kv-bar {
+    background: #FFFFFF !important;
+    color: #737378 !important;
+    border-bottom: 1px solid #EBEBEF !important;
+  }
+
+  /* Sections: Pure Negative Space, Flush-Left 24px Weight-400 h2 */
+  html[data-theme="light"] section,
+  html[data-theme="light"] .cinema-section {
+    background: #FFFFFF !important;
+    padding: 0 0 124px !important;
+    border-bottom: none !important;
+    scroll-margin-top: 84px !important;
+  }
+  html[data-theme="light"] .sec-header,
+  html[data-theme="dark"] .sec-header {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin-bottom: 32px !important;
+  }
+  html[data-theme="light"] .sec-header .sec-meta,
+  html[data-theme="light"] .sec-header .sec-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  html[data-theme="light"] section h2 {
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.015em !important;
+    color: #000000 !important;
+    margin-bottom: 14px !important;
+  }
+  html[data-theme="light"] section .sec-kicker,
+  html[data-theme="light"] section .kicker {
+    color: #DC4A25 !important;
+    font-size: 11px !important;
+  }
+  html[data-theme="light"] section h3 {
+    font-size: 15.5px !important;
+    font-weight: 500 !important;
+    color: #000000 !important;
+  }
+  html[data-theme="light"] p,
+  html[data-theme="light"] li {
+    font-size: 14.5px !important;
+    line-height: 1.72 !important;
+    color: #3F3F46 !important;
+  }
+  html[data-theme="light"] strong { color: #000000 !important; font-weight: 550 !important; }
+
+  /* Video Case Interactive Consoles & Cards (Clean Hairlines, Dark Cinema Video Viewports Preserved!) */
+  html[data-theme="light"] .director-console,
+  html[data-theme="light"] .world-board,
+  html[data-theme="light"] .kb-console,
+  html[data-theme="light"] .s7-premiere {
+    background: #FFFFFF !important;
+    border: 1px solid #E6E6EA !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+  html[data-theme="light"] .dc-topbar,
+  html[data-theme="light"] .filmstrip-wrap,
+  html[data-theme="light"] .ref-table,
+  html[data-theme="light"] .case-tabs-3,
+  html[data-theme="light"] .kb-nav,
+  html[data-theme="light"] .console-stepper {
+    background: #FAFAFB !important;
+    border-color: #EBEBEF !important;
+  }
+  html[data-theme="light"] .seg-pills { background: #EFEFF2 !important; border-color: #E2E2E8 !important; }
+  html[data-theme="light"] .seg-pill.active,
+  html[data-theme="light"] .btn-primary,
+  html[data-theme="light"] .dc-play-btn,
+  html[data-theme="light"] .btn-sync,
+  html[data-theme="light"] .sync-btn {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border-color: #000000 !important;
+  }
+  html[data-theme="light"] .world-board {
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    padding: 20px !important;
+  }
+  .wb-steps-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .wb-step-pill { white-space: nowrap !important; width: fit-content !important; }
+  html[data-theme="light"] .ref-table {
+    grid-template-columns: 185px repeat(3, minmax(0, 1fr)) !important;
+  }
+  html[data-theme="light"] .tr-v.sky { color: #111113 !important; font-weight: 500 !important; }
+  html[data-theme="light"] .tr-v.warn { color: #B91C1C !important; }
+  html[data-theme="light"] .tr-v.pass { color: #166534 !important; }
+  html[data-theme="light"] .btn-ghost,
+  html[data-theme="light"] .btn-secondary {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #DCDCE2 !important;
+  }
+  html[data-theme="light"] .dc-hud,
+  html[data-theme="light"] .wb-left,
+  html[data-theme="light"] .wb-flow-panel,
+  html[data-theme="light"] .dna-card,
+  html[data-theme="light"] .kb-pane,
+  html[data-theme="light"] .tr-cell,
+  html[data-theme="light"] .sk-card {
+    background: #FFFFFF !important;
+    border-color: #EBEBEF !important;
+    color: #111113 !important;
+  }
+  html[data-theme="light"] .hud-block,
+  html[data-theme="light"] .fs-frame,
+  html[data-theme="light"] .ref-card,
+  html[data-theme="light"] .wb-box,
+  html[data-theme="light"] .wb-stat,
+  html[data-theme="light"] .wb-step,
+  html[data-theme="light"] .dna-stat,
+  html[data-theme="light"] .dna-callable,
+  html[data-theme="light"] .ctab-card {
+    background: #FAFAFB !important;
+    border-color: #EBEBEF !important;
+    color: #111113 !important;
+  }
+  html[data-theme="light"] .hud-block p,
+  html[data-theme="light"] .hud-val,
+  html[data-theme="light"] .hud-v,
+  html[data-theme="light"] .hud-block div { color: #26262A !important; }
+  html[data-theme="light"] .hud-block .hud-k,
+  html[data-theme="light"] .hud-block .hud-label { color: #82828A !important; }
+  html[data-theme="light"] .ctab-card.active { background: #FFFFFF !important; border-color: #DC4A25 !important; }
+  html[data-theme="light"] .hud-qc,
+  html[data-theme="light"] .wb-step.hi { background: #ECFDF3 !important; border-color: #BBF7D0 !important; color: #166534 !important; }
+  html[data-theme="light"] .wb-qc-bar { background: #FEF2F2 !important; border-color: #FECACA !important; border-left-color: #DC4A25 !important; color: #991B1B !important; }
+  html[data-theme="light"] .wb-step-pill,
+  html[data-theme="light"] .dna-tag { background: #FFFFFF !important; border-color: #EBEBEF !important; color: #52525B !important; }
+  html[data-theme="light"] .dna-callable { color: #3F3F46 !important; }
+  html[data-theme="light"] .sw-w2 { background: #FEF2F2 !important; color: #991B1B !important; border-color: #FECACA !important; }
+  html[data-theme="light"] .dc-stage,
+  html[data-theme="light"] .kb-video-box,
+  html[data-theme="light"] .s7-video-box,
+  html[data-theme="light"] .video-wrap { background: #0A0B0E !important; }
+  html[data-theme="light"] .wb-frame-cap { color: #FFFFFF !important; }
+
+  /* De-boxed S7 / Campaign / S9 Components */
+  html[data-theme="light"] .hc-head,
+  html[data-theme="light"] .hc-note,
+  html[data-theme="light"] .pair-head,
+  html[data-theme="light"] .wall-bar,
+  html[data-theme="light"] .media-head,
+  html[data-theme="light"] .wall-head {
+    background: #FAFAFB !important;
+    border-color: #EBEBEF !important;
+    color: #111113 !important;
+  }
+  html[data-theme="light"] .opp-item,
+  html[data-theme="light"] .flow-step,
+  html[data-theme="light"] .flow-summary,
+  html[data-theme="light"] .ins-row,
+  html[data-theme="light"] .mod-card {
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid #EBEBEF !important;
+    border-radius: 0 !important;
+    color: #111113 !important;
+  }
+  html[data-theme="light"] .pair-side,
+  html[data-theme="light"] .wall-body,
+  html[data-theme="light"] .media-body,
+  html[data-theme="light"] .dsp-tile,
+  html[data-theme="light"] .amz-tile,
+  html[data-theme="light"] .sample-tile,
+  html[data-theme="light"] .ab-row {
+    background: #FFFFFF !important;
+    border-color: #EBEBEF !important;
+    color: #111113 !important;
+  }
+  html[data-theme="light"] .wall-tab.active { background: #000000 !important; color: #FFFFFF !important; border-color: #000000 !important; }
+  html[data-theme="light"] .ab-bar-track,
+  html[data-theme="light"] .bar-track { background: #EFEFF2 !important; }
+  html[data-theme="light"] .badge {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  html[data-theme="light"] .badge.before,
+  html[data-theme="light"] .badge.warn { background: #FEF2F2 !important; border-color: #FECACA !important; color: #B91C1C !important; }
+  html[data-theme="light"] .badge.after,
+  html[data-theme="light"] .badge.green { background: #ECFDF3 !important; border-color: #BBF7D0 !important; color: #166534 !important; }
+  html[data-theme="light"] .badge.sky { background: #F4F4F6 !important; border-color: #E4E4E8 !important; color: #52525B !important; }
+  html[data-theme="light"] .media-card.featured,
+  html[data-theme="light"] .stage-panel { border-color: #E6E6EA !important; background: #FFFFFF !important; }
+  html[data-theme="light"] .stage-tab.active { background: #000000 !important; border-color: #000000 !important; color: #FFFFFF !important; }
+  html[data-theme="light"] .shot-cap { color: #737378 !important; }
+
+  /* Closing Card & Footer */
+  html[data-theme="light"] .closing-card { background: #FAFAFB !important; border: 1px solid #EBEBEF !important; border-radius: 10px !important; }
+  html[data-theme="light"] .closing-kicker { color: #DC4A25 !important; }
+  html[data-theme="light"] .closing-card h2,
+  html[data-theme="light"] .closing-title { color: #000000 !important; font-weight: 450 !important; }
+  html[data-theme="light"] .closing-card p,
+  html[data-theme="light"] .closing-desc { color: #4E4E55 !important; }
+  html[data-theme="light"] .cb-btn.primary { background: #000000 !important; color: #FFFFFF !important; }
+  html[data-theme="light"] .cb-btn.secondary { background: #FFFFFF !important; border: 1px solid #DCDCE2 !important; color: #000000 !important; }
+  html[data-theme="light"] footer { background: #FFFFFF !important; border-top: 1px solid #EBEBEF !important; color: #8E8E96 !important; }
+  html[data-theme="light"] .lightbox { background: rgba(0, 0, 0, 0.88) !important; }
+  html[data-theme="light"] .lightbox-caption { color: #E4E4E7 !important; }
 </style>
 </head>
 <body>
+
+<div class="linen-utils">
+  <a class="lu-btn" href="../index.html#work">← 返回首页</a>
+  <a class="lu-btn" href="../warehouse/index.html#video-skills">Warehouse ↗</a>
+  <button class="lu-btn lu-ico" id="linenThemeBtn" type="button" title="切换浅色 / 暗黑模式 (D)" aria-label="切换主题">
+    <svg id="linenThemeIco" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</div>
+
+<svg class="linen-curve-svg" aria-hidden="true">
+  <path class="linen-curve-path" id="linenBezier" d=""></path>
+</svg>
+
+<aside class="linen-rail" id="linenRail">
+  <a class="linen-mark" href="../index.html#work" title="返回首页">
+    <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
+  </a>
+  <nav class="linen-rail-nav" aria-label="章节目录">
+    <a class="linen-rail-link active" href="#timeline-theater" data-sec="timeline-theater">同步分镜台</a>
+    <a class="linen-rail-link" href="#kb-console" data-sec="kb-console">知识库路由台</a>
+    <a class="linen-rail-link" href="#docking-lab" data-sec="docking-lab">Station 7 咬合</a>
+    <a class="linen-rail-link" href="#system" data-sec="system">系统与三部曲</a>
+  </nav>
+</aside>
+
 
 <header class="topbar">
   <div class="container topbar-inner">
@@ -602,7 +1101,8 @@
     <div class="container">
       <div class="kicker">CASE 01 · CREATIVE JUDGMENT FIRST · AI VIDEO PRODUCTION SYSTEM</div>
       <div class="hero-top">
-        <h1>别让模型第一个读你的 Brief。<span class="accent">先过导演判断，再交模型出片。</span></h1>
+        <div class="linen-brand-line"><span class="linen-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg></span><span class="linen-brand-text">CASE 02 · AI VIDEO DIRECTOR OS</span></div>
+<h1>别让模型第一个读你的 Brief。<span class="accent">先过导演判断，再交模型出片。</span></h1>
         <p class="hero-manifesto">
           基础视频模型每个月都在变，但<strong>商业片场的镜头语言、硬件锁型与物理因果不会过时</strong>。我将新品故事片、难控硬件卖点与日常社媒混剪拆解为可追溯的判断链——模型只负责在规则边界内执行，<strong>人类导演判断决定它能不能上线</strong>。
         </p>
@@ -1624,5 +2124,106 @@
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLb(); });
 })();
 </script>
+
+<script>
+(function() {
+  var rootEl = document.documentElement;
+  var btn = document.getElementById('linenThemeBtn');
+  var ico = document.getElementById('linenThemeIco');
+  var MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+
+  function applyTheme(mode) {
+    rootEl.setAttribute('data-theme', mode);
+    if (ico) ico.innerHTML = mode === 'dark' ? SUN : MOON;
+    try { localStorage.setItem('susu_theme', mode); } catch (e) {}
+  }
+  function toggleTheme() {
+    applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+  try {
+    var saved = localStorage.getItem('susu_theme');
+    if (saved === 'dark' || saved === 'light') applyTheme(saved);
+    else applyTheme('light');
+  } catch (e) { applyTheme('light'); }
+
+  if (btn) btn.addEventListener('click', toggleTheme);
+  if (window.self !== window.top) rootEl.classList.add('in-modal');
+  window.addEventListener('message', function(ev) {
+    if (ev.data && ev.data.type === 'susu-theme' && (ev.data.mode === 'light' || ev.data.mode === 'dark')) {
+      applyTheme(ev.data.mode);
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && window.self !== window.top) {
+      window.parent.postMessage({ type: 'susu-close-sheet' }, '*');
+    }
+    var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+    if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey && tag !== 'input' && tag !== 'textarea') {
+      toggleTheme();
+      if (window.self !== window.top) {
+        window.parent.postMessage({ type: 'susu-theme', mode: rootEl.getAttribute('data-theme') }, '*');
+      }
+    }
+  });
+
+  // Live Silk SVG Cubic Bezier Curve directly into active visible <h2>
+  var links = Array.prototype.slice.call(document.querySelectorAll('.linen-rail-link'));
+  var secs = links.map(function(a) { return document.getElementById(a.getAttribute('data-sec')); });
+  var pathEl = document.getElementById('linenBezier');
+
+  function updateCurve() {
+    var idx = 0;
+    var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 70);
+    if (atBottom) {
+      idx = secs.length - 1;
+    } else {
+      var triggerY = window.innerHeight * 0.44;
+      secs.forEach(function(s, i) {
+        if (s && s.getBoundingClientRect().top <= triggerY) idx = i;
+      });
+    }
+    links.forEach(function(a, i) { a.classList.toggle('active', i === idx); });
+
+    if (!pathEl || window.innerWidth <= 960) {
+      if (pathEl) pathEl.setAttribute('d', '');
+      return;
+    }
+    var link = links[idx];
+    var sec = secs[idx];
+    if (!link || !sec) return;
+    var target = (window.scrollY < 160 && idx === 0)
+      ? (document.querySelector('.hero h1') || sec)
+      : (sec.querySelector('h2') || sec);
+    var lr = link.getBoundingClientRect();
+    var tr = target.getBoundingClientRect();
+    if (tr.top < 24 || tr.top > window.innerHeight - 36) {
+      pathEl.setAttribute('d', '');
+      return;
+    }
+    var x1 = lr.right + 10;
+    var y1 = lr.top + lr.height * 0.52;
+    var x2 = tr.left - 20;
+    var y2 = tr.top + 16;
+    if (x2 <= x1 + 20) {
+      pathEl.setAttribute('d', '');
+      return;
+    }
+    var mx = x1 + (x2 - x1) * 0.5;
+    pathEl.setAttribute(
+      'd',
+      'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+      ' C ' + mx.toFixed(1) + ' ' + y1.toFixed(1) + ', ' +
+      mx.toFixed(1) + ' ' + y2.toFixed(1) + ', ' +
+      x2.toFixed(1) + ' ' + y2.toFixed(1)
+    );
+  }
+
+  window.addEventListener('scroll', updateCurve, { passive: true });
+  window.addEventListener('resize', updateCurve, { passive: true });
+  setTimeout(updateCurve, 120);
+})();
+</script>
+
 </body>
 </html>
